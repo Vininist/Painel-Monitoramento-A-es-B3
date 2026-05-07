@@ -24,7 +24,7 @@ Projeto de análise de dados do mercado de ações brasileiro, desenvolvido como
 5. Visualização no Power BI
 
 ## Dashboard
-![Dashboard](Painel B3.jpg)
+![Dashboard](Painel20%B3.jpg)
 
 ## Principais insights
 - **PETR4** foi a ação com maior valorização no período (+68%)
@@ -45,4 +45,4 @@ python analisar_dados.py
 ```
 
 ## Autor
-Seu Nome — [LinkedIn](https://linkedin.com/in/seuperfil)
+Pedro Vinicius — [LinkedIn](https://www.linkedin.com/in/pedrovpaula/)
