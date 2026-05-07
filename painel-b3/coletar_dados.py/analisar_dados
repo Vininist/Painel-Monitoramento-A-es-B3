@@ -1,0 +1,53 @@
+import sqlite3
+import pandas as pd
+
+# Conecta ao banco
+conn = sqlite3.connect('b3.db')
+
+# Carrega os dados
+df = pd.read_sql('SELECT * FROM historico_acoes', conn)
+
+print("=== ANÁLISE DAS AÇÕES DA B3 ===\n")
+
+# 1. Variação no período (primeiro vs último fechamento)
+print("📈 VARIAÇÃO NO PERÍODO (1 ANO):")
+variacao = df.groupby('Acao').apply(
+    lambda x: ((x.sort_values('Data')['Fechamento'].iloc[-1] /
+                x.sort_values('Data')['Fechamento'].iloc[0]) - 1) * 100
+).round(2)
+variacao.name = 'Variacao_%'
+print(variacao.sort_values(ascending=False).to_string())
+
+# 2. Preço atual (último fechamento)
+print("\n💰 PREÇO ATUAL:")
+preco_atual = df.sort_values('Data').groupby('Acao')['Fechamento'].last().round(2)
+print(preco_atual.to_string())
+
+# 3. Volatilidade (desvio padrão dos fechamentos)
+print("\n⚠️ VOLATILIDADE (quanto o preço oscila):")
+volatilidade = df.groupby('Acao')['Fechamento'].std().round(2)
+print(volatilidade.sort_values(ascending=False).to_string())
+
+# 4. Maior e menor preço no período
+print("\n📊 MÁXIMA E MÍNIMA DO PERÍODO:")
+resumo = df.groupby('Acao').agg(
+    Maxima=('Maxima', 'max'),
+    Minima=('Minima', 'min')
+).round(2)
+print(resumo.to_string())
+
+# Exporta tudo para CSV (para o Power BI)
+df.to_csv('dados_acoes.csv', index=False, encoding='utf-8-sig')
+variacao_df = variacao.reset_index()
+variacao_df.to_csv('variacao_acoes.csv', index=False, encoding='utf-8-sig')
+print("\n✅ Arquivos CSV exportados para o Power BI!")
+# Exporta preço atual corretamente
+preco_atual = df.sort_values('Data').groupby('Acao')['Fechamento'].last().round(2).reset_index()
+preco_atual.columns = ['Acao', 'Preco_Atual']
+preco_atual.to_csv('preco_atual.csv', index=False, encoding='utf-8-sig', decimal=',', sep=';')
+
+# Resalva o CSV principal com separador correto
+df.to_csv('dados_acoes.csv', index=False, encoding='utf-8-sig', decimal=',', sep=';')
+variacao_df = variacao.reset_index()
+variacao_df.to_csv('variacao_acoes.csv', index=False, encoding='utf-8-sig', decimal=',', sep=';')
+conn.close()
