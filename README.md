@@ -24,7 +24,7 @@ Projeto de análise de dados do mercado de ações brasileiro, desenvolvido como
 5. Visualização no Power BI
 
 ## Dashboard
-![Dashboard](Painel20%B3.jpg)
+![Dashboard](Painel%20B3.jpg)
 
 ## Principais insights
 - **PETR4** foi a ação com maior valorização no período (+68%)
